@@ -1,0 +1,12 @@
+---
+:id: 366033496
+:submitters:
+- :name: Genevieve Drouin
+  :email: gdrouin@uri.edu
+:created_at: !ruby/object:ActiveSupport::TimeWithZone
+  utc: 2025-11-05 00:39:22.530501000 Z
+  zone: !ruby/object:ActiveSupport::TimeZone
+    name: America/Los_Angeles
+  time: 2025-11-04 16:39:22.530501000 Z
+:status: processed
+:score: 102.0
