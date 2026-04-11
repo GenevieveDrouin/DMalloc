@@ -154,7 +154,7 @@ void dfree(void* ptr, const char* file, long line) {
 
     uintptr_t addr = (uintptr_t)ptr;
 
-    // 1️⃣ range check
+    // range check
     if (addr < gstats.heap_min || addr >= gstats.heap_max) {
         fprintf(stderr,
                 "MEMORY BUG: %s:%ld: invalid free of pointer %p, not in heap\n",
@@ -200,7 +200,7 @@ void dfree(void* ptr, const char* file, long line) {
 
     gshadow[sidx].freed = 1;
 
-    // 3️⃣ normal header lookup (best effort)
+    // normal header lookup (best effort)
     header_t *hdr = head;
     while (hdr) {
         uintptr_t payload = (uintptr_t)(hdr + 1);
@@ -224,7 +224,7 @@ void dfree(void* ptr, const char* file, long line) {
         abort();
     }
 
-    // 4️⃣ wild write check (front & tail canaries)
+    //  wild write check (front & tail canaries)
     uint32_t tail_val = 0;
     memcpy(&tail_val, (void*)((uintptr_t)(hdr + 1) + hdr->size), sizeof(uint32_t));
     if (hdr->canary != DMALLOC_CANARY || tail_val != DMALLOC_CANARY) {
@@ -234,7 +234,7 @@ void dfree(void* ptr, const char* file, long line) {
         abort();
     }
 
-    // 5️⃣ normal free bookkeeping
+    // normal free bookkeeping
     hdr->freed = 1;
     gstats.nactive--;
     gstats.active_size -= hdr->size;
